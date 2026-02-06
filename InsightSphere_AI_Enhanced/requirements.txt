@@ -1,0 +1,24 @@
+# Core Framework
+streamlit>=1.30.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization
+plotly>=5.18.0
+kaleido>=0.2.1
+
+# PDF Generation
+fpdf2>=2.7.0
+
+# API Integration (Optional - install if using real APIs)
+# anthropic>=0.18.0  # For Claude AI integration
+# requests>=2.31.0   # For API calls
+# python-dotenv>=1.0.0  # For environment variables
+
+# Authentication
+# streamlit-authenticator>=0.2.3  # Advanced auth (optional)
+
+# Performance
+# streamlit-extras>=0.3.0  # Additional components (optional)

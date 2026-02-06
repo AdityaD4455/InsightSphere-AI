@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  insightsphere-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: insightsphere-ai
+    ports:
+      - "8501:8501"
+    environment:
+      # Core Settings
+      - ENVIRONMENT=production
+      - DEBUG=false
+      
+      # Authentication (set in .env file)
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admiral}
+      - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH}
+      - ENABLE_AUTH=${ENABLE_AUTH:-false}
+      
+      # AI Integration
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - ENABLE_REAL_AI=${ENABLE_REAL_AI:-false}
+      
+      # Social Media APIs
+      - INSTAGRAM_API_TOKEN=${INSTAGRAM_API_TOKEN}
+      - LINKEDIN_API_TOKEN=${LINKEDIN_API_TOKEN}
+      - TWITTER_API_KEY=${TWITTER_API_KEY}
+      - FACEBOOK_API_TOKEN=${FACEBOOK_API_TOKEN}
+      
+      # Feature Flags
+      - ENABLE_DEMO_MODE=${ENABLE_DEMO_MODE:-true}
+    
+    volumes:
+      # Mount data directory for persistence
+      - ./data:/app/data
+      # Mount logs directory
+      - ./logs:/app/logs
+    
+    restart: unless-stopped
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    networks:
+      - insightsphere-network
+
+networks:
+  insightsphere-network:
+    driver: bridge
+
+volumes:
+  data:
+  logs:
